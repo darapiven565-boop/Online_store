@@ -115,4 +115,12 @@ COMMIT;
 
 -- Створіть view, яке показує кількість замовлень і витрати клієнтів.
 
-S
+CREATE VIEW vw_orders_payments AS
+SELECT
+  COUNT(oi.order_id) AS total_orders,
+  SUM(oi.quantity * p.price) AS order_total
+FROM
+  order_items1 oi
+  LEFT JOIN products1 p ON p.id = oi.product_id;
+
+
